@@ -1,4 +1,11 @@
-# Support Slot — Current State (7 Nov 2026, branch `app/native-ios`)
+# Support Slot — Current State (16 Nov 2026, branch `app/native-ios`)
+
+## Latest scan (16 Nov 2026)
+
+- Tests: 189 database tests, 134 Swift tests and 20 web tests pass; the app builds clean in Debug and Release with no compiler warnings.
+- Live project: migrations 0001–0016 are applied (0006–0016 through the Supabase connection). The database holds two accounts (an artist and a promoter) and no listings, applications or bookings.
+- Supabase advisors: security shows only the app's own functions being callable by signed-in users (by design) and `submit_support_request` by visitors (by design), plus **leaked-password protection, which is off and is a dashboard setting**. Performance: migration 0016 fixed the 55 per-row policy checks and 3 unindexed foreign keys. Left on purpose: overlapping permissive policies on four tables (merging them risks changing who is allowed what) and unused-index notices (the database has no traffic yet).
+- Still open: legal text, ICO registration, the three App Store Connect purchases, real-device two-account tests, server-side purchase enforcement, an email alert for support requests.
 
 ## Live project
 Connected to Supabase project `bctbiiukydckunfsqjxv` (migrations 0001–0005 applied by hand in the SQL editor; 0006–0009 applied through the Supabase connection, on 7 Nov 2026). `SupportSlot/Config/Secrets.xcconfig` and `.env.local` point at it. The service-role key in `.env.local` is still the old project's, so the live scripts cannot run until it is replaced. `.env.local` also holds stale Stripe keys (unused; delete them). The test account created during setup was deleted again.

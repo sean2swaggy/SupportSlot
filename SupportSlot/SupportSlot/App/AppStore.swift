@@ -99,7 +99,7 @@ final class AppStore {
 
     var phase: Phase {
         guard isConfigured else { return .needsConfig }
-        guard let session else { return .signedOut }
+        guard session != nil else { return .signedOut }
         guard let account else { return loadError.map(Phase.loadFailed) ?? .launching }
         if account.suspended { return .suspended }
         if !account.hasOnboarded { return .onboarding }

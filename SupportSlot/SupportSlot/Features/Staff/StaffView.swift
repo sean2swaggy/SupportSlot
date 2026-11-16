@@ -63,7 +63,7 @@ private struct StaffList<Item: Identifiable, Row: View>: View {
                 case .failed(let e): ErrorState(error: e) { Task { await reload() } }
                 default:
                     if items.isEmpty { EmptyState(title: emptyText) }
-                    ForEach(items) { item in row(item) { await reload() } }
+                    ForEach(items) { item in row(item, reload) }
                 }
             }
             .padding(.horizontal, 20).padding(.bottom, 30)

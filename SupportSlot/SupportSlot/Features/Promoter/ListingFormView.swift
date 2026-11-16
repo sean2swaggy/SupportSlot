@@ -218,7 +218,7 @@ struct ListingFormView: View {
 
     private func publish() async {
         error = nil
-        guard let venue else { error = "Choose a venue."; return }
+        guard venue != nil else { error = "Choose a venue."; return }
         do {
             if let editing {
                 try await store.perform { try await store.db.updateListing(id: editing.id, draft, headlinerImage: headlinerImage, artistPhoto: artistPhoto) }
