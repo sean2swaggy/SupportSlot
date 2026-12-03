@@ -68,6 +68,14 @@ struct RootView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 8) { Text("ChanelSalvia").font(Theme.display(24)).foregroundStyle(Theme.paper); FounderBadge() }
                 HStack(spacing: 8) { Tag("Artist", tint: Theme.acid); FounderBadge(); VerifiedBadge() }
+                let sample = PreviewData.sampleAvatar
+                HStack(spacing: 14) {
+                    Avatar(imageUrl: sample, name: "Chanel Salvia", size: 84)
+                    Avatar(imageUrl: sample, name: "Chanel Salvia", size: 56)
+                    Avatar(imageUrl: nil, name: "Chanel Salvia", size: 56)
+                    Avatar(imageUrl: sample, name: "Chanel Salvia", size: 36)
+                }
+                PhotoField(label: "Profile photo", imageUrl: .constant(sample), maxDimension: ProfilePhoto.size, cropSquare: true)
             }
             .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top).background(Theme.ink).presentationBackground(Theme.ink)
         }

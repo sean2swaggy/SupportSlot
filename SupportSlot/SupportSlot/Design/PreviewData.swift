@@ -1,8 +1,21 @@
 import Foundation
+import UIKit
 
 #if DEBUG
 /// A made-up booking for looking at screens without signing in. Not compiled into release builds.
 enum PreviewData {
+    /// A plain picture (diagonal colour blocks) to check that round cropping works on a real image.
+    static var sampleAvatar: String? {
+        let size = CGSize(width: 320, height: 320)
+        let img = UIGraphicsImageRenderer(size: size).image { ctx in
+            UIColor(red: 0.84, green: 1, blue: 0.25, alpha: 1).setFill(); ctx.fill(CGRect(origin: .zero, size: size))
+            UIColor.black.setFill()
+            ctx.cgContext.move(to: .zero); ctx.cgContext.addLine(to: CGPoint(x: 320, y: 0)); ctx.cgContext.addLine(to: CGPoint(x: 0, y: 320)); ctx.cgContext.fillPath()
+            UIColor.white.setFill(); ctx.fill(CGRect(x: 120, y: 120, width: 80, height: 80))
+        }
+        return ImageProcessor.dataURL(from: img, maxDimension: 320, cropSquare: true)
+    }
+
     static var booking: Booking? {
         let json = """
         {"id":"b1","application_id":"a1","slot_id":"s1","artist_id":"x","promoter_id":"y","status":"confirmed",

@@ -5,7 +5,7 @@ struct ArtistTile: View {
     let artist: Artist
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            RemoteImage(source: artist.imageUrl).frame(width: 150, height: 150).overlay(Rectangle().stroke(Theme.inkBorder, lineWidth: 1)).overlay {
+            RemoteImage(source: artist.imageUrl).frame(width: 150, height: 150).clipShape(Circle()).overlay(Circle().stroke(Theme.inkBorder, lineWidth: 1)).overlay {
                 if artist.imageUrl == nil || artist.imageUrl!.isEmpty { Text(String(artist.name.prefix(1))).font(Theme.display(40)).foregroundStyle(Theme.paperDim) }
             }
             HStack(spacing: 4) { Text(artist.name).font(Theme.display(16)).foregroundStyle(Theme.paper).lineLimit(1); if artist.isVerified { Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.acid).font(.system(size: 12)) } }

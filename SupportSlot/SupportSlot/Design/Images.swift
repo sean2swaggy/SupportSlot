@@ -55,7 +55,7 @@ struct RemoteImage: View {
     }
 }
 
-/// A square avatar with initials when there is no photo.
+/// A round avatar with initials when there is no photo.
 struct Avatar: View {
     let imageUrl: String?
     let name: String
@@ -71,7 +71,8 @@ struct Avatar: View {
             }
         }
         .frame(width: size, height: size)
-        .overlay(Rectangle().stroke(Theme.inkBorder, lineWidth: 1))
+        .clipShape(Circle())
+        .overlay(Circle().stroke(Theme.inkBorder, lineWidth: 1))
         .accessibilityHidden(true)
     }
 
@@ -148,6 +149,9 @@ struct PhotoField: View {
     @State private var item: PhotosPickerItem?
     @State private var error: String?
 
+    /// Profile pictures are shown round everywhere; posters and banners stay rectangular.
+    private var previewShape: AnyShape { cropSquare ? AnyShape(Circle()) : AnyShape(Rectangle()) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             MonoLabel(label)
@@ -156,8 +160,8 @@ struct PhotoField: View {
                     if let imageUrl, !imageUrl.isEmpty { RemoteImage(source: imageUrl) } else { Theme.inkRaised; Image(systemName: "photo").foregroundStyle(Theme.paperDim) }
                 }
                 .frame(width: square ? height : height * 1.6, height: height)
-                .clipped()
-                .overlay(Rectangle().stroke(Theme.inkBorder, lineWidth: 1))
+                .clipShape(previewShape)
+                .overlay(previewShape.stroke(Theme.inkBorder, lineWidth: 1))
                 VStack(alignment: .leading, spacing: 8) {
                     PhotosPicker(selection: $item, matching: .images) {
                         Text(imageUrl == nil || imageUrl!.isEmpty ? "Choose photo" : "Change photo")
@@ -169,7 +173,7 @@ struct PhotoField: View {
                 }
             }
             if cropSquare {
-                Text("Square, \(Int(maxDimension)) × \(Int(maxDimension)) pixels — the same as Instagram. We use the middle of your photo.")
+                Text("Shown as a circle. We use the middle of your photo, \(Int(maxDimension)) × \(Int(maxDimension)) pixels — the same as Instagram.")
                     .font(Theme.body(12)).foregroundStyle(Theme.paperDim)
             }
             FieldError(message: error)
