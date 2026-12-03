@@ -7,7 +7,7 @@ enum PurchaseOutcome: Equatable {
     case failed(String)
 }
 
-/// Apple in-app purchases: the Gig diary (once) and the Team plan (monthly or yearly).
+/// Apple in-app purchases: the Team plan (monthly or yearly). Artists have nothing to buy.
 /// Apple's StoreKit signs every transaction and checks it on the device; each purchase
 /// is tied to the Support Slot account it was bought on, so it can't unlock another account.
 @MainActor
@@ -27,7 +27,6 @@ final class PurchaseStore {
         await refreshEntitlements()
     }
 
-    var hasGigDiary: Bool { owned.contains(ProductID.gigDiary) }
     var hasTeam: Bool { !owned.isDisjoint(with: ProductID.team) }
 
     @ObservationIgnored private var updates: Task<Void, Never>?

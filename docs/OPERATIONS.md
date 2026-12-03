@@ -21,19 +21,19 @@ says what to do when something is wrong and what each switch does. Migrations ar
 
 ## Paid plans on the server (migration 0017)
 
-- The Team plan and the Gig diary are still bought through Apple and checked on the phone.
-  The database can now check them too, but the switch is **off**:
+- The Team plan is bought through Apple and checked on the phone.
+  The database can now check it too, but the switch is **off**:
   `select enforce_plans from public.platform_settings;`
 - Turn it on **only after** the App Store products exist and a verified purchase writes to
   `entitlements` (that step is not built yet, see below). With it on, a signed-in app user
   gets `plan_required: …` unless their account has an active entitlement:
   free promoters: 1 open listing; Team: team, roster, availability requests, templates,
-  schedules, unlimited listings; Gig diary: new diary entries.
+  schedules, unlimited listings.
   `update public.platform_settings set enforce_plans = true;`   (and `false` to undo)
 - Staff and the server (service role, or SQL run by hand) are never blocked by these checks.
 - `apply_entitlement(profile, product, original_transaction_id, status, expires_at)` is how
-  an entitlement is written. Only the service role can call it. The app can only read its
-  own rows.
+  an entitlement is written. Only the service role can call it, and only for the `team` product. The app can only
+  read its own rows.
 - **Not built yet:** the step that verifies Apple's signed purchase or App Store Server
   Notification and calls `apply_entitlement`. It needs the products created in App Store
   Connect and sandbox testing. Do that before turning the switch on, or paying customers
@@ -61,7 +61,6 @@ says what to do when something is wrong and what each switch does. Migrations ar
 | New listings | 10 an hour (older rule), 20 a day |
 | Reports | 10 a day, same report twice counts once (older rule) |
 | Applications | 20 an hour (older rule) |
-| Gig diary entries | 100 a day |
 | Roster adds | 200 a day |
 | Availability requests | 30 a day |
 | Support requests | 5 an hour per person (older rule) |

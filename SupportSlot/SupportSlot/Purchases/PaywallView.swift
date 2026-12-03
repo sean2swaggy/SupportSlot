@@ -1,10 +1,10 @@
 import SwiftUI
 import StoreKit
 
-/// Explains an optional upgrade and sells it through Apple. Artists never pay to apply,
-/// be booked or be seen — the only artist extra is the private Gig diary.
+/// Explains the optional Team plan and sells it through Apple. Artists never pay to apply,
+/// be booked or be seen — artists have nothing to buy.
 struct PaywallView: View {
-    enum Feature { case team, gigDiary }
+    enum Feature { case team }
 
     let feature: Feature
     @Environment(PurchaseStore.self) private var purchases
@@ -13,15 +13,13 @@ struct PaywallView: View {
     @State private var legal: LegalPage?
     @State private var manage = false
 
-    private var owned: Bool { feature == .team ? purchases.hasTeam : purchases.hasGigDiary }
+    private var owned: Bool { purchases.hasTeam }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Eyebrow(feature == .team ? "Team plan" : "Gig diary")
-            DisplayTitle(feature == .team ? "Run your nights like a pro" : "Keep track of your gigs", size: 28)
-            Text(feature == .team
-                 ? "Post as many slots as you like and unlock your private promoter tools."
-                 : "A private diary of every show you play: what you were paid, what you spent, your set lists, and a tax-year export.").dimBody(14)
+            Eyebrow("Team plan")
+            DisplayTitle("Run your nights like a pro", size: 28)
+            Text("Post as many slots as you like and unlock your private promoter tools.").dimBody(14)
 
             Card {
                 VStack(alignment: .leading, spacing: 10) {
@@ -34,17 +32,11 @@ struct PaywallView: View {
                 }
             }
 
-            if feature == .team {
-                Text("Free promoters can have \(PlanRules.freeLiveListings) open listing at a time and still review applicants, message artists and send offers.").dimBody(12)
-            } else {
-                Text("Artists never pay to apply, be booked or be seen. The diary is a private extra and doesn’t change how promoters see you.").dimBody(12)
-            }
+            Text("Free promoters can have \(PlanRules.freeLiveListings) open listing at a time and still review applicants, message artists and send offers.").dimBody(12)
 
             if owned {
-                Banner(kind: .success, text: feature == .team ? "Your Team plan is active." : "You’ve unlocked the Gig diary.")
-                if feature == .team {
-                    Button("Manage subscription") { manage = true }.buttonStyle(.app(.outline, compact: true))
-                }
+                Banner(kind: .success, text: "Your Team plan is active.")
+                Button("Manage subscription") { manage = true }.buttonStyle(.app(.outline, compact: true))
             } else {
                 purchaseButtons
             }
@@ -54,11 +46,7 @@ struct PaywallView: View {
             Button("Restore purchases") { Task { await restore() } }.buttonStyle(.app(.ghost, compact: true))
 
             VStack(alignment: .leading, spacing: 8) {
-                if feature == .team {
-                    Text("Payment is charged to your Apple ID. The plan renews automatically at the price shown unless you cancel at least 24 hours before the period ends. Manage or cancel any time in Settings → your name → Subscriptions.")
-                } else {
-                    Text("One payment, charged to your Apple ID. No subscription. Restore it on a new phone with “Restore purchases”.")
-                }
+                Text("Payment is charged to your Apple ID. The plan renews automatically at the price shown unless you cancel at least 24 hours before the period ends. Manage or cancel any time in Settings → your name → Subscriptions.")
                 HStack(spacing: 16) {
                     Button("Terms") { legal = .terms }
                     Button("Privacy") { legal = .privacy }
@@ -73,13 +61,11 @@ struct PaywallView: View {
     }
 
     private var benefits: [String] {
-        feature == .team
-        ? ["Unlimited open listings", "Artist roster with private notes and tags", "Availability requests and templates", "Show schedules with clash checks", "Bookings export (CSV)"]
-        : ["Log every show: venue, promoter, set list, notes", "Track fees and expenses, with totals per UK tax year", "Import your confirmed Support Slot shows in one tap", "Export your diary as a spreadsheet (CSV)"]
+        ["Unlimited open listings", "Artist roster with private notes and tags", "Availability requests and templates", "Show schedules with clash checks", "Bookings export (CSV)"]
     }
 
     @ViewBuilder private var purchaseButtons: some View {
-        let ids = feature == .team ? [ProductID.teamYearly, ProductID.teamMonthly] : [ProductID.gigDiary]
+        let ids = [ProductID.teamYearly, ProductID.teamMonthly]
         let available = ids.compactMap { purchases.products[$0] }
         if available.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
@@ -101,7 +87,7 @@ struct PaywallView: View {
         switch product.id {
         case ProductID.teamYearly: return "\(product.displayPrice) a year — best value"
         case ProductID.teamMonthly: return "\(product.displayPrice) a month"
-        default: return "Unlock for \(product.displayPrice) — one payment"
+        default: return product.displayPrice
         }
     }
 

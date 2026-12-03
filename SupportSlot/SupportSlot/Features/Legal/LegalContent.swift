@@ -46,7 +46,7 @@ enum LegalContent {
                 "You’re responsible for any taxes arising from fees you receive through Support Slot.",
             ]),
             LegalSection(heading: "6A. Optional purchases", paragraphs: [
-                "Support Slot is free to use. We also sell two optional extras through Apple’s in-app purchase: a one-time Gig diary for artists (a private log of your own shows), and a monthly or yearly Team plan for promoters (unlimited open listings and the private promoter tools). A free promoter account can have one open listing at a time.",
+                "Support Slot is free to use. We also sell one optional extra through Apple’s in-app purchase: a monthly or yearly Team plan for promoters (unlimited open listings and the private promoter tools). Artists never pay for anything. A free promoter account can have one open listing at a time.",
                 "Purchases are paid to Apple, not to us, and are subject to Apple’s terms. Subscriptions renew automatically until you cancel in your Apple ID settings, at least 24 hours before the period ends. You can restore earlier purchases from the purchase screen. Refunds are handled by Apple.",
                 "Nothing you can buy gives anyone a better chance of being booked, any ranking, or any extra visibility. Artists never pay to apply, be booked or be seen.",
             ]),

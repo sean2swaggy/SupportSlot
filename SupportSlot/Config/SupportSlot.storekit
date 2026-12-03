@@ -1,25 +1,7 @@
 {
   "identifier" : "5E1D0A4C",
-  "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
-    {
-      "displayPrice" : "5.99",
-      "familyShareable" : false,
-      "internalID" : "6A1D0A01",
-      "localizations" : [
-        {
-          "description" : "A private log of every show you play: fees, expenses, set lists and a tax-year export.",
-          "displayName" : "Gig diary",
-          "locale" : "en_GB"
-        }
-      ],
-      "productID" : "com.supportslot.app.gigdiary",
-      "referenceName" : "Gig diary",
-      "type" : "NonConsumable"
-    }
-  ],
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
   "settings" : {
     "_applicationInternalID" : "6A1D0A00",
     "_askToBuyEnabled" : false,
@@ -28,25 +10,17 @@
     "_failTransactionsEnabled" : false,
     "_locale" : "en_GB",
     "_storefront" : "GBR",
-    "_storeKitErrors" : [
-
-    ]
+    "_storeKitErrors" : []
   },
   "subscriptionGroups" : [
     {
       "id" : "6A1D0B00",
-      "localizations" : [
-
-      ],
+      "localizations" : [],
       "name" : "Support Slot Team",
       "subscriptions" : [
         {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
+          "adHocOffers" : [],
+          "codeOffers" : [],
           "displayPrice" : "49.99",
           "familyShareable" : false,
           "groupNumber" : 1,
@@ -64,17 +38,11 @@
           "referenceName" : "Team yearly",
           "subscriptionGroupID" : "6A1D0B00",
           "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
+          "winbackOffers" : []
         },
         {
-          "adHocOffers" : [
-
-          ],
-          "codeOffers" : [
-
-          ],
+          "adHocOffers" : [],
+          "codeOffers" : [],
           "displayPrice" : "19.99",
           "familyShareable" : false,
           "groupNumber" : 2,
@@ -92,9 +60,7 @@
           "referenceName" : "Team monthly",
           "subscriptionGroupID" : "6A1D0B00",
           "type" : "RecurringSubscription",
-          "winbackOffers" : [
-
-          ]
+          "winbackOffers" : []
         }
       ]
     }

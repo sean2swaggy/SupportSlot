@@ -62,18 +62,6 @@ describe("paid plans checked by the database (switch on)", () => {
     await asUser(db, p, (tx) => tx.query(`insert into public.artist_roster (promoter_id, artist_id) values ($1, $2)`, [p, a]));
   });
 
-  it("the Gig diary entry needs the purchase, and the app cannot grant it", async () => {
-    const a = await makeArtist(db);
-    await enforce(true);
-    const entry = () => asUser(db, a, (tx) => tx.query(
-      `insert into public.gig_diary_entries (artist_id, show_date, venue) values ($1, '2026-05-01', 'The Old Hall')`, [a]));
-    await expect(entry()).rejects.toThrow(/plan_required: the Gig diary/);
-    await expect(asUser(db, a, (tx) => tx.query(
-      `insert into public.entitlements (profile_id, product, original_transaction_id) values ($1, 'gig_diary', 'x')`, [a]))).rejects.toThrow(/permission denied/);
-    await grant(a, "gig_diary", "d-1");
-    await entry();
-  });
-
   it("staff and the server are never held to the checks", async () => {
     const p = await makePromoter(db);
     await enforce(true);
@@ -87,13 +75,15 @@ describe("paid plans checked by the database (switch on)", () => {
 
 describe("entitlements are private and server-written", () => {
   it("you can read only your own, nobody can write from the app, and a purchase can't move accounts", async () => {
-    const a = await makeArtist(db); const b = await makeArtist(db);
-    await grant(a, "gig_diary", "own-1");
-    expect((await asUser(db, a, (tx) => tx.query(`select product from public.entitlements`))).rows).toEqual([{ product: "gig_diary" }]);
+    const a = await makePromoter(db); const b = await makePromoter(db);
+    await grant(a, "team", "own-1");
+    expect((await asUser(db, a, (tx) => tx.query(`select product from public.entitlements`))).rows).toEqual([{ product: "team" }]);
     expect((await asUser(db, b, (tx) => tx.query(`select product from public.entitlements`))).rows).toEqual([]);
-    await expect(asUser(db, b, (tx) => tx.query(`select public.apply_entitlement($1, 'gig_diary', 'z', 'active', null)`, [b]))).rejects.toThrow(/permission denied/);
+    await expect(asUser(db, b, (tx) => tx.query(`select public.apply_entitlement($1, 'team', 'z', 'active', null)`, [b]))).rejects.toThrow(/permission denied/);
     await expect(asUser(db, a, (tx) => tx.query(`update public.entitlements set status = 'revoked'`))).rejects.toThrow(/permission denied/);
-    await expect(grant(b, "gig_diary", "own-1")).rejects.toThrow(/belongs to another account/);
+    await expect(asUser(db, a, (tx) => tx.query(
+      `insert into public.entitlements (profile_id, product, original_transaction_id) values ($1, 'team', 'x')`, [a]))).rejects.toThrow(/permission denied/);
+    await expect(grant(b, "team", "own-1")).rejects.toThrow(/belongs to another account/);
     await expect(grant(a, "nonsense", "n-1")).rejects.toThrow(/entitlement_invalid/);
   });
 
@@ -158,11 +148,7 @@ describe("rate limits and clean-up", () => {
        values ($1, 'venue-1', 'Server made', '2099-12-01', '19:00', '20:00', 30, 200, 150, '2099-11-01', '{Indie}', 0)`, [p]));
   });
 
-  it("gig diary entries, roster adds and availability requests have day limits too", async () => {
-    const a = await makeArtist(db);
-    await seed("diary", a, 100);
-    await expect(asUser(db, a, (tx) => tx.query(
-      `insert into public.gig_diary_entries (artist_id, show_date, venue) values ($1, '2026-05-01', 'The Old Hall')`, [a]))).rejects.toThrow(/rate_limited/);
+  it("roster adds have a day limit too", async () => {
     const p = await makePromoter(db); const b = await makeArtist(db);
     await seed("roster", p, 200);
     await expect(asUser(db, p, (tx) => tx.query(`insert into public.artist_roster (promoter_id, artist_id) values ($1, $2)`, [p, b]))).rejects.toThrow(/rate_limited/);

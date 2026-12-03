@@ -56,10 +56,10 @@ A mobile-number option (texted code) was built and then removed by the owner's d
 
 ## Paid extras (Apple in-app purchase)
 
-- Products: `com.supportslot.app.gigdiary` (£5.99, non-consumable), `com.supportslot.app.team.monthly` (£19.99) and `com.supportslot.app.team.yearly` (£49.99), one subscription group. A local test configuration is `SupportSlot/Config/SupportSlot.storekit`.
+- Products: `com.supportslot.app.team.monthly` (£19.99) and `com.supportslot.app.team.yearly` (£49.99), one subscription group. A local test configuration is `SupportSlot/Config/SupportSlot.storekit`.
 - **Not live yet:** the products must be created in App Store Connect with the same ids and prices, which needs the Apple Developer account. Until then the paywall shows "Purchases aren't available right now".
-- Enforcement is **on the device** (StoreKit verifies Apple's signed transactions; each purchase is tied to the account via `appAccountToken`). The database does **not** enforce plans: the 1-open-listing limit and locked tools can be bypassed by calling the API directly. Server-side verification (App Store Server Notifications + an edge function writing an entitlements table) is the next hardening step and needs sandbox testing with the Apple account.
-- The Gig diary table (migration 0012) is private to its owner by row-level security whether or not they bought it.
+- Enforcement is **on the device** (StoreKit verifies Apple's signed transactions; each purchase is tied to the account via `appAccountToken`). The database can enforce plans too (migration 0017) but the switch is **off**, so until it is turned on the 1-open-listing limit and locked tools can still be bypassed by calling the API directly. Server-side verification (App Store Server Notifications + an edge function writing an entitlements table) is the next hardening step and needs sandbox testing with the Apple account.
+- The artist Gig diary (migration 0012, £5.99) was **removed** on request (migration 0022): table, purchase product, paywall and data-export section are gone. Do **not** create a Gig diary product in App Store Connect.
 - "Shared team logins" are **not built**: Team currently means unlimited listings and the promoter tools for one login.
 
 ## Promoter teams (migration 0014)

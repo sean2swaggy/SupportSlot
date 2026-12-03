@@ -12,13 +12,15 @@ A UK marketplace connecting independent artists with promoters posting
 server of our own; `web/` is a sample-data web companion (Vite + React, see
 `web/README.md`) not yet wired to Supabase. **No money passes through the platform** —
 the promoter pays the artist directly; there is no booking fee, payout or
-payment provider between them. Support Slot sells two optional extras through
-**Apple in-app purchase** only (`Purchases/`): the artist **Gig diary** (£5.99
-once) and the promoter **Team plan** (£19.99/month or £49.99/year: unlimited open
-listings + the promoter tools; free promoters get 1 open listing). Nothing sold
+payment provider between them. Support Slot sells one optional extra through
+**Apple in-app purchase** only (`Purchases/`): the promoter **Team plan**
+(£19.99/month or £49.99/year: unlimited open listings + the promoter tools; free
+promoters get 1 open listing). Artists have nothing to buy. Nothing sold
 affects booking, ranking or visibility — artists never pay to apply or be seen.
 Entitlements are checked on the device by StoreKit and tied to the account via
-`appAccountToken`; the database does not enforce them (see docs/CURRENT_STATE.md).
+`appAccountToken`; the database can also check them (migration 0017) but that switch is
+off until the App Store side is live (see docs/CURRENT_STATE.md and docs/OPERATIONS.md).
+The artist Gig diary existed briefly and was removed (migration 0022).
 
 ```
 npm test                                   # DB tests: real migrations in PGlite

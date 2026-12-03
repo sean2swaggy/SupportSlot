@@ -2,10 +2,9 @@ import Foundation
 
 /// The in-app purchases sold by Support Slot. These ids must match App Store Connect.
 enum ProductID {
-    static let gigDiary = "com.supportslot.app.gigdiary"          // artist, one-time
     static let teamMonthly = "com.supportslot.app.team.monthly"   // promoter, auto-renewing
     static let teamYearly = "com.supportslot.app.team.yearly"     // promoter, auto-renewing
-    static let all = [gigDiary, teamMonthly, teamYearly]
+    static let all = [teamMonthly, teamYearly]
     static let team = [teamMonthly, teamYearly]
 }
 

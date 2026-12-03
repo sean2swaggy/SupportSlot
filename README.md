@@ -11,10 +11,9 @@ sample-data web companion (see `web/README.md`) with no backend yet.
 
 **Support Slot handles no money.** An offer records the fee and travel the
 promoter and artist agreed; once the artist accepts, the promoter pays them
-directly. There is no booking fee or payout. Two optional extras are sold by Apple
-in-app purchase: the artist Gig diary (once) and the promoter Team plan
-(monthly/yearly); free promoters get one open listing. Notifications are in-app only (no
-email or push).
+directly. There is no booking fee or payout. One optional extra is sold by Apple
+in-app purchase: the promoter Team plan (monthly/yearly); free promoters get one open
+listing, and artists have nothing to buy. Notifications are in-app only (no email or push).
 
 See `CLAUDE.md` for the rules the codebase follows and `docs/CURRENT_STATE.md`
 for what has and hasn't been verified.
