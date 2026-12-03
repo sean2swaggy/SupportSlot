@@ -7,6 +7,13 @@
 - Supabase advisors: security shows only the app's own functions being callable by signed-in users (by design) and `submit_support_request` by visitors (by design), plus **leaked-password protection, which is off and is a dashboard setting**. Performance: migration 0016 fixed the 55 per-row policy checks and 3 unindexed foreign keys. Left on purpose: overlapping permissive policies on four tables (merging them risks changing who is allowed what) and unused-index notices (the database has no traffic yet).
 - Still open: legal text, ICO registration, the three App Store Connect purchases, real-device two-account tests, server-side purchase enforcement, an email alert for support requests.
 
+## Server update (3 Dec 2026)
+
+- **Why the app was "offline":** the free Supabase project had been **paused** for inactivity. Restored on 3 Dec; data intact. See `docs/OPERATIONS.md` for how to restore it and how to stop it happening again (Pro plan, or the daily keep-alive workflow once its two secrets are added).
+- Migrations 0017–0021 are applied live: paid plans checked by the database (switch **off**), staff alert queue and instant email trigger, more rate limits and a nightly clean-up, a `health()` check, and two advisor tidy-ups. The `staff-alerts` function is deployed but sends nothing until `RESEND_API_KEY` and `STAFF_ALERT_EMAIL` are set.
+- Tests: 204 database tests, 135 Swift tests, 20 web tests passing.
+- Still not done: the step that verifies Apple purchases and writes entitlements (needs the App Store products + sandbox testing), the Resend secrets, the keep-alive secrets, Supabase Pro, leaked-password protection (dashboard).
+
 ## Live project
 Connected to Supabase project `bctbiiukydckunfsqjxv` (migrations 0001–0005 applied by hand in the SQL editor; 0006–0009 applied through the Supabase connection, on 7 Nov 2026). `SupportSlot/Config/Secrets.xcconfig` and `.env.local` point at it. The service-role key in `.env.local` is still the old project's, so the live scripts cannot run until it is replaced. `.env.local` also holds stale Stripe keys (unused; delete them). The test account created during setup was deleted again.
 

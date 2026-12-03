@@ -74,6 +74,12 @@ final class ErrorMapperTests: XCTestCase {
         XCTAssertEqual(ErrorMapper.friendly("support_invalid: please tell us a little more (at least 10 characters)"), "Please tell us a little more (at least 10 characters).")
     }
 
+    func testExplainsWhenAPaidPlanIsNeeded() {
+        XCTAssertEqual(ErrorMapper.friendly("plan_required: free accounts can have 1 open listing. The Team plan has no limit."),
+                       "Free accounts can have 1 open listing. The Team plan has no limit.")
+        XCTAssertEqual(ErrorMapper.friendly("plan_required: this is part of the Team plan."), "This is part of the Team plan.")
+    }
+
     func testNeverLeaksRawDatabaseText() {
         XCTAssertEqual(ErrorMapper.friendly("column \"secret_col\" of relation \"x\" does not exist"), "Something went wrong. Please try again.")
         XCTAssertEqual(ErrorMapper.friendly("", fallback: "custom"), "custom")

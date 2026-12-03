@@ -60,7 +60,7 @@ enum ErrorMapper {
     /// Codes whose message already carries a human sentence after the colon
     /// (e.g. "slot_invalid: the show date is in the past").
     private static let passThrough = try! NSRegularExpression(
-        pattern: "^(location_invalid|venue_invalid|invitation_invalid|availability_invalid|thread_invalid|notification_invalid|slot_invalid|application_invalid|message_invalid|profile_invalid|offer_invalid|cancel_invalid|report_invalid|support_invalid|invalid_transition|rate_limited|blocked): ?([\\s\\S]+)$")
+        pattern: "^(location_invalid|venue_invalid|invitation_invalid|availability_invalid|thread_invalid|notification_invalid|slot_invalid|application_invalid|message_invalid|profile_invalid|offer_invalid|cancel_invalid|report_invalid|support_invalid|invalid_transition|rate_limited|blocked|plan_required|entitlement_invalid): ?([\\s\\S]+)$")
 
     static func friendly(_ raw: String, fallback: String = "Something went wrong. Please try again.") -> String {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)

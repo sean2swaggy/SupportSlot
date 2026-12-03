@@ -215,7 +215,7 @@ describe("what a visitor (anon key) can and cannot do", () => {
       select p.proname as name from pg_proc p where p.pronamespace = 'public'::regnamespace
         and has_function_privilege('anon', p.oid, 'execute') and p.prorettype <> 'trigger'::regtype order by 1`);
     expect(fns.rows.map((r) => r.name)).toEqual([
-      "haversine_miles", "london_today", "long_journey_miles", "minimum_long_journey_travel_pence", "search_slots", "submit_support_request",
+      "haversine_miles", "health", "london_today", "long_journey_miles", "minimum_long_journey_travel_pence", "search_slots", "submit_support_request",
     ]);
   });
 
