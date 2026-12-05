@@ -25,3 +25,6 @@ npm-debug.log*
 /web/dist
 /web/data
 /web/server/dist
+
+# built website (publish with scripts/publish-site.sh)
+/site/dist/

@@ -7,6 +7,14 @@
 - Supabase advisors: security shows only the app's own functions being callable by signed-in users (by design) and `submit_support_request` by visitors (by design), plus **leaked-password protection, which is off and is a dashboard setting**. Performance: migration 0016 fixed the 55 per-row policy checks and 3 unindexed foreign keys. Left on purpose: overlapping permissive policies on four tables (merging them risks changing who is allowed what) and unused-index notices (the database has no traffic yet).
 - Still open: legal text, ICO registration, the three App Store Connect purchases, real-device two-account tests, server-side purchase enforcement, an email alert for support requests.
 
+## Release prep (5 Dec 2026)
+
+- **Public website** (privacy policy, terms, trust & safety, support, home) is generated from the app's own legal text by `scripts/build-site.mjs`, so the pages and the app never disagree. It refuses to publish until `site/site.config.json` has a name, postal address and support email. Publish with `bash scripts/publish-site.sh`, then turn on GitHub Pages (branch `gh-pages`). **Not published yet.**
+- The in-app Privacy Policy and Terms were brought up to date (location, reviews, teams, email provider, Apple purchases). Still **not reviewed by a lawyer**.
+- `docs/APP_STORE_LISTING.md` holds every App Store Connect field (name, subtitle, description, keywords, privacy answers, review notes, the two purchases).
+- Build number is **3** (version 1.0). The archive and IPA are made from this tree.
+- Still needs you: the website details, GitHub Pages switch, the two App Store Connect purchases, demo account and content for App Review, ICO registration, Supabase Pro, Resend keys, screenshots.
+
 ## Server update (3 Dec 2026)
 
 - **Why the app was "offline":** the free Supabase project had been **paused** for inactivity. Restored on 3 Dec; data intact. See `docs/OPERATIONS.md` for how to restore it and how to stop it happening again (Pro plan, or the daily keep-alive workflow once its two secrets are added).

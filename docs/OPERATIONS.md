@@ -91,6 +91,17 @@ and read notifications older than 180 days (it runs through pg_cron, already sch
    reply to the person. Every staff action writes an audit row.
 3. Note what you did in the report's resolution note.
 
+## The public website
+
+Privacy, terms, trust & safety and support pages are built from the app's legal text.
+1. Fill in `site/site.config.json` (name or company, a postal address you are happy to publish,
+   a support email, optionally your ICO number).
+2. `bash scripts/publish-site.sh` builds it (it refuses until the details are filled in) and
+   pushes it to a `gh-pages` branch.
+3. GitHub: Settings → Pages → "Deploy from a branch" → `gh-pages` → `/ (root)`.
+Edit the wording in `SupportSlot/SupportSlot/Features/Legal/LegalContent.swift` (not in the
+pages) and publish again, so the app and the website stay identical.
+
 ## Health check
 
 `select public.health();` or `POST /rest/v1/rpc/health` returns `{"ok": true, "at": …}`

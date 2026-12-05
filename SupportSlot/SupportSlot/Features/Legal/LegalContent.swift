@@ -18,7 +18,7 @@ struct LegalDocument {
 }
 
 enum LegalContent {
-    static let updated = "Last updated: 7 October 2026"
+    static let updated = "Last updated: 5 December 2026"
 
     static let terms = LegalDocument(
         title: "Terms of Service", eyebrow: "Legal", updated: updated, intro: nil,
@@ -50,6 +50,9 @@ enum LegalContent {
                 "Purchases are paid to Apple, not to us, and are subject to Apple’s terms. Subscriptions renew automatically until you cancel in your Apple ID settings, at least 24 hours before the period ends. You can restore earlier purchases from the purchase screen. Refunds are handled by Apple.",
                 "Nothing you can buy gives anyone a better chance of being booked, any ranking, or any extra visibility. Artists never pay to apply, be booked or be seen.",
             ]),
+            LegalSection(heading: "6B. Teams", paragraphs: [
+                "A promoter can invite other Support Slot promoter accounts to act for them: post and edit listings, review applicants, make offers, cancel bookings and message artists. The promoter who owns the team is responsible for what their team does in their name and can remove anyone at any time. A person can be on one team at a time.",
+            ]),
             LegalSection(heading: "7. Cancellations & rescheduling", paragraphs: [
                 "Either party can cancel a confirmed booking in the app, giving a reason; the other party is told straight away. Only the promoter can change the date or times of a show; if they do, the artist is told and can cancel. Repeated late cancellations may lead us to act on an account.",
             ]),
@@ -63,7 +66,7 @@ enum LegalContent {
                 "We may suspend or terminate accounts that break these terms, and you can report concerns about another user through our Trust & Safety tools.",
             ]),
             LegalSection(heading: "9. Your content", paragraphs: [
-                "You keep ownership of anything you upload (photos, bios, tracks, messages). By posting it on Support Slot, you give us a licence to display it in the app for the purpose of operating the marketplace. Don’t upload anything you don’t have the rights to.",
+                "You keep ownership of anything you upload (photos, bios, tracks, messages). By posting it on Support Slot, you give us a licence to display it in the app for the purpose of operating the marketplace. Don’t upload anything you don’t have the rights to. Reviews must be honest and about a real booking; we may remove reviews that break these terms.",
             ]),
             LegalSection(heading: "10. Disclaimers", paragraphs: [
                 "Support Slot facilitates connections between artists and promoters but isn’t responsible for the conduct of any user, the quality of a performance, or what happens at a venue. We provide the app “as is” without warranties of any kind. Nothing in these terms limits liability that can’t legally be limited (for example, for fraud or death or personal injury caused by our negligence).",
@@ -91,11 +94,14 @@ enum LegalContent {
             LegalSection(heading: "2. What we collect", paragraphs: [
                 "• Account data. Your email address and password (handled entirely by our authentication provider, Supabase — we never see or store your password ourselves).",
                 "• Profile data. Depending on your role: your artist/band or company name, city, bio, genres, profile photo, and any platform links you add (Spotify, Instagram, TikTok, SoundCloud, Bandcamp, YouTube, website). For artists, a self-reported monthly listener count.",
+                "• Location (optional). Artists can set a home town by typing a place, searching for one, or tapping “use my current location”, which reads your phone’s location once, only when you tap, to find your town. We store the town’s name (which others can see) and a private point rounded to roughly 1 km that is used only to work out distances; promoters see your town, never that point. Promoters enter the address and location of the venue when they post a listing.",
                 "• Age check. During sign-up we ask for your date of birth to confirm you’re 16 or over. This check happens on your device and your date of birth is never sent to or stored on our servers.",
-                "• Activity data. Slots you post or apply to, application messages, booking status, and messages you send to other users through the app.",
+                "• Activity data. Slots you post or apply to, application messages, booking status, messages you send to other users through the app, and the gigs and searches you save.",
+                "• Reviews. If you write or receive a review after a booking, we store it and show it on the reviewed profile.",
+                "• Teams. If a promoter invites someone to their team, we look up the invited person’s account by email address to send the invitation, and record who is on the team.",
                 "• Payments. Support Slot doesn’t take payments between promoters and artists. An offer records the fee and travel the promoter agreed to pay; the promoter pays the artist directly. Optional in-app purchases are processed by Apple, so we never see or store your card or bank details; the purchase is tied to your account on your device.",
                 "• Reports and support requests. If you report something or contact support, we keep what you send and the details needed to follow it up, and our staff see it. Staff actions on accounts are recorded in an audit log.",
-                "• Technical data. Standard request logs (e.g. IP address) from our infrastructure providers, and a sign-in token stored securely on your device so you stay signed in.",
+                "• Technical data. Standard request logs (e.g. IP address) from our infrastructure providers, and a sign-in token stored securely on your device so you stay signed in. Short-lived counters that limit how fast the app can be used (to stop abuse) are deleted after a couple of days.",
             ]),
             LegalSection(heading: "3. How we use it", paragraphs: [
                 "• To create and run your account",
@@ -106,13 +112,15 @@ enum LegalContent {
             ]),
             LegalSection(heading: "4. Who we share it with", paragraphs: [
                 "Supabase, our database and authentication infrastructure provider, which stores your account and profile data on our behalf.",
+                "Resend, which sends our emails: sign-in codes and password resets, and alerts to our team about support requests and reports.",
+                "Apple, which processes optional purchases under Apple’s own terms.",
                 "Other users see only what your role’s public profile is designed to show (e.g. an artist’s public profile, or a promoter’s posted slots) — we don’t sell your personal data to anyone, and we don’t use third-party advertising or analytics trackers.",
             ]),
             LegalSection(heading: "5. Where it’s processed", paragraphs: [
                 "Our infrastructure providers may process data outside the UK/EEA. Where that happens, it’s covered by appropriate safeguards required under UK GDPR, such as standard contractual clauses.",
             ]),
             LegalSection(heading: "6. How long we keep it", paragraphs: [
-                "We keep your account and activity data for as long as your account is active. You can download a copy of your data, and delete your account, yourself from Settings. Deleting removes your profile, messages and saved gigs and withdraws anything still open. We keep records of past bookings (the agreed terms and the names shown at the time) so the other person’s history stays accurate, but they are no longer linked to your account. An account can’t be deleted while there is an upcoming confirmed booking.",
+                "We keep your account and activity data for as long as your account is active. You can download a copy of your data, and delete your account, yourself from Settings. Deleting removes your profile, messages and saved gigs and withdraws anything still open. We keep records of past bookings (the agreed terms and the names shown at the time) so the other person’s history stays accurate, but they are no longer linked to your account. An account can’t be deleted while there is an upcoming confirmed booking. Notifications you have read are removed after about six months, and sent staff alerts after about three months.",
             ]),
             LegalSection(heading: "7. Storage on your device", paragraphs: [
                 "The app stores one sign-in token in your device’s secure Keychain so you stay signed in. We don’t use advertising, marketing, or third-party tracking of any kind.",
