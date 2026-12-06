@@ -64,6 +64,8 @@ says what to do when something is wrong and what each switch does. Migrations ar
 | Roster adds | 200 a day |
 | Availability requests | 30 a day |
 | Support requests | 5 an hour per person (older rule) |
+| Team invite codes made | 20 a day per owner (and at most 5 people including unused codes) |
+| Team code tries | 10 an hour, 30 a day per person |
 
 A limit says `rate_limited: …` and the app turns it into a plain sentence.
 Nightly at 03:17 `purge_stale_data()` removes old counters, sent alerts older than 90 days

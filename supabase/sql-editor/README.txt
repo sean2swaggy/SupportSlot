@@ -23,6 +23,7 @@ empty project. Wait for "Success. No rows returned" before the next one.
  20. 0020_poke_staff_alert_sender.sql          (send staff alerts straight away where pg_net exists)
  21. 0021_advisor_cleanups.sql                  (pin health() search path; keep pg_net out of the public schema)
  22. 0022_remove_gig_diary.sql                    (the Gig diary is removed: table, purchase product, data export)
+ 23. 0023_team_invite_codes.sql                   (join a team with a single-use code)
 
 Each file runs once. If one fails, copy the red error text and the file name; do not
 re-run the files before it. These are byte-for-byte copies of ../migrations/ (a test

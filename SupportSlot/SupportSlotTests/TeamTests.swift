@@ -63,6 +63,41 @@ final class TeamTests: XCTestCase {
     }
 }
 
+final class TeamCodeTests: XCTestCase {
+    private func decoder() -> JSONDecoder {
+        let d = JSONDecoder(); d.keyDecodingStrategy = .convertFromSnakeCase; d.dateDecodingStrategy = .iso8601
+        return d
+    }
+
+    func testACodeIsTypedAndShownTheSameWayWhateverTheCase() {
+        XCTAssertEqual(TeamCodeFormat.normalize(" abcd-efgh "), "ABCDEFGH")
+        XCTAssertEqual(TeamCodeFormat.normalize("k7f2 9qxm"), "K7F29QXM")
+        XCTAssertEqual(TeamCodeFormat.normalize("ab😀cd—ef gh"), "ABCDEFGH")
+        XCTAssertEqual(TeamCodeFormat.display("k7f29qxm"), "K7F2-9QXM")
+        XCTAssertEqual(TeamCodeFormat.display("short"), "SHORT")      // never invents characters
+    }
+
+    func testOnlyAnEightCharacterCodeIsComplete() {
+        XCTAssertTrue(TeamCodeFormat.isComplete("K7F2-9QXM"))
+        XCTAssertTrue(TeamCodeFormat.isComplete("k7f29qxm"))
+        XCTAssertFalse(TeamCodeFormat.isComplete("K7F2-9QX"))
+        XCTAssertFalse(TeamCodeFormat.isComplete("K7F2-9QXMZ"))
+        XCTAssertFalse(TeamCodeFormat.isComplete(""))
+    }
+
+    func testTheOwnersCodeListReadsFromTheServer() throws {
+        let json = """
+        [{"id":"c1","created_at":"2026-12-06T10:00:00Z","expires_at":"2026-12-13T10:00:00Z","status":"active","used_by_name":null},
+         {"id":"c2","created_at":"2026-12-05T10:00:00Z","expires_at":"2026-12-12T10:00:00Z","status":"used","used_by_name":"Sam"}]
+        """
+        let codes = try decoder().decode([TeamCode].self, from: Data(json.utf8))
+        XCTAssertEqual(codes.map(\.isActive), [true, false])
+        XCTAssertEqual(codes[1].usedByName, "Sam")
+        let joined = try decoder().decode(JoinedTeam.self, from: Data(#"{"owner_name":"Night Owl Presents"}"#.utf8))
+        XCTAssertEqual(joined.ownerName, "Night Owl Presents")
+    }
+}
+
 @MainActor
 final class TeamRoutingTests: XCTestCase {
     func testATeamNotificationOpensTheTeamPage() {

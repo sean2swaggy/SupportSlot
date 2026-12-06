@@ -70,7 +70,9 @@ A mobile-number option (texted code) was built and then removed by the owner's d
 - The artist Gig diary (migration 0012, £5.99) was **removed** on request (migration 0022): table, purchase product, paywall and data-export section are gone. Do **not** create a Gig diary product in App Store Connect.
 - "Shared team logins" are **not built**: Team currently means unlimited listings and the promoter tools for one login.
 
-## Promoter teams (migration 0014)
+## Promoter teams (migration 0014) and team codes (0023)
+
+- **Join with a code (0023):** the owner of a team taps *Create invite code* on the Build a team screen and gets an 8-character code that works **once** and expires after **7 days** (shown only at that moment; the database keeps only a one-way fingerprint). A friend enters it under *Join a team* (Build a team screen), or in the *Joining a team?* box while setting up a promoter account, and is on the team straight away; the owner is notified. Same rules as email invites (one team per person, up to 5 people counting invitations and unused codes, owners can't join another team). Tries are limited to 10 an hour and 30 a day per person. With plan checks on (0017), only an owner with the Team plan can make codes.
 
 - A promoter invites up to 5 other promoter accounts by email; a person is on at most one team. Everything is decided by `acts_for_promoter(owner)` (owner or an active member). Members can post/edit listings, shortlist/decline, make/withdraw offers, cancel bookings and message artists for the owner. Owner-only: roster, availability requests, templates, schedules, gig invitations, reviews, settings.
 - Inviting needs the Team plan, checked on the device only (the database does not know about purchases). Members post for the owner without their own plan.

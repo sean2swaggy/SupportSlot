@@ -20,6 +20,9 @@ struct OnboardingView: View {
     @State private var stepError: String?
     @State private var submitError: String?
     @State private var finished = false
+    @State private var teamCode = ""            // promoters: a code from a friend whose team they are joining
+    @State private var joinedTeam: String?
+    @State private var joinProblem: String?
 
     enum UsernameStatus: Equatable { case idle, checking, available, taken, invalid(String) }
 
@@ -161,13 +164,27 @@ struct OnboardingView: View {
             PhotoField(label: "Profile photo", imageUrl: $image, maxDimension: ProfilePhoto.size, cropSquare: true)
             LabeledField(label: "Company / collective name") { TextField("Your company or collective", text: $name).fieldStyle() }
             PlaceField(label: "Based in", place: $place, error: stepError == Self.placeMissing ? Self.placeMissing : nil, hint: "Search for your actual town, city or village. You can type it in if search isn’t available.")
+            Card {
+                VStack(alignment: .leading, spacing: 10) {
+                    MonoLabel("Joining a team?", color: Theme.acid)
+                    Text("If a friend who runs a venue or night gave you a team code, enter it here and you’ll join their team when you finish. Use your own name above if you like.").dimBody(13)
+                    TextField("Team code (optional)", text: $teamCode)
+                        .textInputAutocapitalization(.characters).autocorrectionDisabled()
+                        .font(Theme.mono(18, weight: .medium)).fieldStyle()
+                }
+            }
         }
     }
 
     private var promoterFinishStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("You’re almost done", "Verification badges are added once we confirm your venue or promotion history.")
-            Card { Text("That’s everything. Finish to start using Support Slot.").dimBody(14) }
+            Card {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("That’s everything. Finish to start using Support Slot.").dimBody(14)
+                    if TeamCodeFormat.isComplete(teamCode) { Text("You’ll join the team with your code \(TeamCodeFormat.display(teamCode)) as you finish.").font(Theme.body(14, weight: .medium)).foregroundStyle(Theme.acid) }
+                }
+            }
         }
     }
 
@@ -202,6 +219,7 @@ struct OnboardingView: View {
         case (2, .promoter):
             if name.trimmingCharacters(in: .whitespaces).isEmpty { stepError = "Enter your company or collective name."; return }
             if place == nil { stepError = Self.placeMissing; return }
+            if !teamCode.trimmingCharacters(in: .whitespaces).isEmpty, !TeamCodeFormat.isComplete(teamCode) { stepError = "A team code has 8 letters and numbers. Clear the box if you don’t have one."; return }
         default: break
         }
         step += 1
@@ -219,6 +237,11 @@ struct OnboardingView: View {
                 try await store.db.completeOnboarding(userId: uid, promoter: PromoterOnboarding(username: username, company: name, place: place, avatarUrl: image))
             }
             if let uid = store.userId { OnboardingDraftStore.clear(userId: uid) }
+            // The account exists now, so the team code can be used. A wrong code never undoes the account.
+            if role == .promoter, TeamCodeFormat.isComplete(teamCode) {
+                do { joinedTeam = try await store.db.joinTeam(code: TeamCodeFormat.normalize(teamCode)).ownerName }
+                catch { joinProblem = (error as? AppError)?.message ?? "We couldn’t use that code." }
+            }
             finished = true
         } catch {
             submitError = (error as? AppError)?.message ?? "Something went wrong — try again."
@@ -233,6 +256,8 @@ struct OnboardingView: View {
                 .font(Theme.display(28)).foregroundStyle(Theme.paper).multilineTextAlignment(.center)
             Text(role == .artist ? "Your profile is set up. Start browsing support slots that fit your sound." : "Your promoter account is ready. Post your first support slot in minutes.")
                 .dimBody().multilineTextAlignment(.center)
+            if let joinedTeam { Banner(kind: .success, text: "You’ve joined \(joinedTeam)’s team. Their listings and conversations are in your My gigs and Messages tabs.") }
+            if let joinProblem { Banner(kind: .error, text: "Your account is ready, but the team code didn’t work: \(joinProblem) You can try again from Tools → Build a team → Join a team.") }
             AsyncButton { await store.refresh() } label: { Text("Continue") }
         }
         .padding(.top, 30)

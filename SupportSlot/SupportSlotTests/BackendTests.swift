@@ -74,6 +74,17 @@ final class ErrorMapperTests: XCTestCase {
         XCTAssertEqual(ErrorMapper.friendly("support_invalid: please tell us a little more (at least 10 characters)"), "Please tell us a little more (at least 10 characters).")
     }
 
+    func testTeamMessagesComeThroughInPlainWords() {
+        XCTAssertEqual(ErrorMapper.friendly("code_invalid: that code isn't valid, or it has already been used or expired"),
+                       "That code isn't valid, or it has already been used or expired.")
+        XCTAssertEqual(ErrorMapper.friendly("limit_reached: that team is full"), "That team is full.")
+        XCTAssertEqual(ErrorMapper.friendly("forbidden: you're on someone else's team, so you can't build your own"),
+                       "You're on someone else's team, so you can't build your own.")
+        XCTAssertEqual(ErrorMapper.friendly("not_found: there's no promoter account with that email. Ask them to sign up as a promoter first."),
+                       "There's no promoter account with that email. Ask them to sign up as a promoter first.")
+        XCTAssertEqual(ErrorMapper.friendly("invalid: you're already on a team. Leave it first."), "You're already on a team. Leave it first.")
+    }
+
     func testExplainsWhenAPaidPlanIsNeeded() {
         XCTAssertEqual(ErrorMapper.friendly("plan_required: free accounts can have 1 open listing. The Team plan has no limit."),
                        "Free accounts can have 1 open listing. The Team plan has no limit.")

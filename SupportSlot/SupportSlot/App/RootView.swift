@@ -13,6 +13,7 @@ struct RootView: View {
     @State private var previewSent = false
     @State private var previewAccepted = false
     @State private var previewFounder = false
+    @State private var previewTeam = false
     #endif
 
     var body: some View {
@@ -63,6 +64,8 @@ struct RootView: View {
             if CommandLine.arguments.contains("-previewBooked") { previewBooking = PreviewData.booking }
         }
         .sheet(item: $previewBooking) { BookedCelebrationSheet(booking: $0) }
+        .task { if CommandLine.arguments.contains("-previewTeam") { previewTeam = true } }
+        .sheet(isPresented: $previewTeam) { NavigationStack { TeamView() }.environment(store).environment(purchases).presentationBackground(Theme.ink) }
         .task { if CommandLine.arguments.contains("-previewFounder") { previewFounder = true } }
         .sheet(isPresented: $previewFounder) {
             VStack(alignment: .leading, spacing: 14) {
