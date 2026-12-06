@@ -61,7 +61,7 @@ struct PaywallView: View {
     }
 
     private var benefits: [String] {
-        ["Unlimited open listings", "Artist roster with private notes and tags", "Availability requests and templates", "Show schedules with clash checks", "Bookings export (CSV)"]
+        ["Unlimited open listings", "Build a team to help you book", "Artist roster with private notes and tags", "Availability requests and templates", "Show schedules with clash checks", "Bookings export (CSV)"]
     }
 
     @ViewBuilder private var purchaseButtons: some View {

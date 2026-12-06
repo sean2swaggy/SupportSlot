@@ -24,7 +24,9 @@ struct TeamView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Eyebrow("Help booking people")
                     DisplayTitle("Build a team", size: 32)
-                    Text("Invite other promoters on Support Slot to help you book, by email or with a one-time code for a friend who runs the venue or night with you. Once they’ve joined, they can post and edit your listings, review applicants, make offers, cancel bookings and message artists for you. They can’t see your roster, requests, templates or schedules.").dimBody(14)
+                    Text(purchases.hasTeam
+                         ? "Invite other promoters on Support Slot to help you book, by email or with a one-time code. Once they’ve joined, they can post and edit your listings, review applicants, make offers, cancel bookings and message artists for you. They can’t see your roster, requests, templates or schedules."
+                         : "Invite other promoters on Support Slot to help you book. Once they’ve joined, they can post and edit your listings, review applicants, make offers, cancel bookings and message artists for you. They can’t see your roster, requests, templates or schedules.").dimBody(14)
                 }
                 if let error { Banner(kind: .error, text: error) }
                 if let note { Banner(kind: .success, text: note) }
@@ -108,7 +110,7 @@ struct TeamView: View {
         Divider1().padding(.vertical, 4)
         VStack(alignment: .leading, spacing: 12) {
             MonoLabel("Or invite with a code")
-            Text("Make a code and share it with a friend who runs the venue or night with you. It works once and expires after 7 days.").dimBody(13)
+            Text("Make a one-time code and share it with someone you want on your team. It works once and expires after 7 days.").dimBody(13)
             AsyncButton(kind: .outline) { await makeCode() } label: { Text("Create invite code") }
             if let madeCode { codeCard(madeCode) }
             ForEach(codes.filter { $0.isActive || $0.status == "used" }.prefix(6)) { c in codeRow(c) }
@@ -153,7 +155,7 @@ struct TeamView: View {
         if !store.isTeamMember && !store.myTeamRows.contains(where: \.isActive) {
             VStack(alignment: .leading, spacing: 12) {
                 MonoLabel("Join a team")
-                Text("Got a code from a friend who runs a venue or night? Enter it to join their team.").dimBody(13)
+                Text("Got a code from the owner of a team? Enter it to join their team. You don’t need the Team plan to join, only the person who made the code does.").dimBody(13)
                 LabeledField(label: "Team code", hint: "8 letters and numbers") {
                     TextField("ABCD-EFGH", text: $joinCode)
                         .textInputAutocapitalization(.characters).autocorrectionDisabled()

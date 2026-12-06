@@ -167,7 +167,7 @@ struct OnboardingView: View {
             Card {
                 VStack(alignment: .leading, spacing: 10) {
                     MonoLabel("Joining a team?", color: Theme.acid)
-                    Text("If a friend who runs a venue or night gave you a team code, enter it here and you’ll join their team when you finish. Use your own name above if you like.").dimBody(13)
+                    Text("If the owner of a team gave you a code, enter it here and you’ll join their team when you finish. You don’t need the Team plan to join. Use your own name above if you like.").dimBody(13)
                     TextField("Team code (optional)", text: $teamCode)
                         .textInputAutocapitalization(.characters).autocorrectionDisabled()
                         .font(Theme.mono(18, weight: .medium)).fieldStyle()
