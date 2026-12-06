@@ -156,7 +156,7 @@ struct ListingFormView: View {
 
             if submitted, !errors.isEmpty { Banner(kind: .error, text: "Fix the highlighted fields to continue.") }
             Button("Review listing") { submitted = true; if errors.isEmpty { showPreview = true } }.buttonStyle(.appPrimary)
-            Text("Posting is free. Nothing is public until you publish.").font(Theme.mono(10)).foregroundStyle(Theme.paperDim).textCase(.uppercase).frame(maxWidth: .infinity)
+            Text("Nothing is public until you publish.").font(Theme.mono(10)).foregroundStyle(Theme.paperDim).textCase(.uppercase).frame(maxWidth: .infinity)
         }
         .padding(20)
     }

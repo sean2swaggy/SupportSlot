@@ -17,7 +17,7 @@
 - **Public website** (privacy policy, terms, trust & safety, support, home) is generated from the app's own legal text by `scripts/build-site.mjs`, so the pages and the app never disagree. It refuses to publish until `site/site.config.json` has a name, postal address and support email. Publish with `bash scripts/publish-site.sh`, then turn on GitHub Pages (branch `gh-pages`). **Not published yet.**
 - The in-app Privacy Policy and Terms were brought up to date (location, reviews, teams, email provider, Apple purchases). Still **not reviewed by a lawyer**.
 - `docs/APP_STORE_LISTING.md` holds every App Store Connect field (name, subtitle, description, keywords, privacy answers, review notes, the two purchases).
-- Build number is **6** (version 1.0), including join-a-team-with-a-code. The archive and IPA are made from this tree.
+- Build number is **7** (version 1.0), including join-a-team-with-a-code. The archive and IPA are made from this tree.
 - Still needs you: the website details, GitHub Pages switch, the two App Store Connect purchases, demo account and content for App Review, ICO registration, Supabase Pro, Resend keys, screenshots.
 
 ## Server update (3 Dec 2026)
