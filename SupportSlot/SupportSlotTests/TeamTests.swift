@@ -23,8 +23,6 @@ final class TeamTests: XCTestCase {
 
     func testTheLimitsMatchTheDatabase() {
         XCTAssertEqual(TeamRules.maxPeople, 5)
-        XCTAssertTrue(TeamRules.skipsListingLimit(isTeamMember: true))
-        XCTAssertFalse(TeamRules.skipsListingLimit(isTeamMember: false))
     }
 
     private func thread(viewer: UserRole, viewerId: String, latestSender: String) throws -> ChatThread {

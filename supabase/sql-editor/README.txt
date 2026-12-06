@@ -24,6 +24,7 @@ empty project. Wait for "Success. No rows returned" before the next one.
  21. 0021_advisor_cleanups.sql                  (pin health() search path; keep pg_net out of the public schema)
  22. 0022_remove_gig_diary.sql                    (the Gig diary is removed: table, purchase product, data export)
  23. 0023_team_invite_codes.sql                   (join a team with a single-use code)
+ 24. 0024_all_listings_free.sql                   (no limit on listings: posting is free for every promoter)
 
 Each file runs once. If one fails, copy the red error text and the file name; do not
 re-run the files before it. These are byte-for-byte copies of ../migrations/ (a test

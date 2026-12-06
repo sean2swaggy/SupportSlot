@@ -77,8 +77,4 @@ enum TeamCodeFormat {
 /// Plain rules about teams, kept apart so they can be tested.
 enum TeamRules {
     static let maxPeople = 5
-
-    /// Whether this person may post and reopen listings without their own Team plan:
-    /// the owner of the team they belong to has it.
-    static func skipsListingLimit(isTeamMember: Bool) -> Bool { isTeamMember }
 }

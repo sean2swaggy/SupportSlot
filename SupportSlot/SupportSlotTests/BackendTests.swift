@@ -86,8 +86,6 @@ final class ErrorMapperTests: XCTestCase {
     }
 
     func testExplainsWhenAPaidPlanIsNeeded() {
-        XCTAssertEqual(ErrorMapper.friendly("plan_required: free accounts can have 1 open listing. The Team plan has no limit."),
-                       "Free accounts can have 1 open listing. The Team plan has no limit.")
         XCTAssertEqual(ErrorMapper.friendly("plan_required: this is part of the Team plan."), "This is part of the Team plan.")
     }
 

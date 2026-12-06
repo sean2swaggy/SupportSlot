@@ -5,7 +5,6 @@ import SwiftUI
 /// date, venue, times and fee are locked (the database enforces it too).
 struct ListingFormView: View {
     @Environment(AppStore.self) private var store
-    @Environment(PurchaseStore.self) private var purchases
     @Environment(\.dismiss) private var dismiss
     var editing: Slot?
 
@@ -157,7 +156,7 @@ struct ListingFormView: View {
 
             if submitted, !errors.isEmpty { Banner(kind: .error, text: "Fix the highlighted fields to continue.") }
             Button("Review listing") { submitted = true; if errors.isEmpty { showPreview = true } }.buttonStyle(.appPrimary)
-            Text("Your first open listing is free. Nothing is public until you publish.").font(Theme.mono(10)).foregroundStyle(Theme.paperDim).textCase(.uppercase).frame(maxWidth: .infinity)
+            Text("Posting is free. Nothing is public until you publish.").font(Theme.mono(10)).foregroundStyle(Theme.paperDim).textCase(.uppercase).frame(maxWidth: .infinity)
         }
         .padding(20)
     }
@@ -225,14 +224,8 @@ struct ListingFormView: View {
                 publishedId = editing.id
             } else {
                 guard let uid = store.userId else { error = AppError.sessionExpired.message; return }
-                // A team member posts for the team's owner by default; the owner's Team plan covers it.
+                // A team member posts for the team's owner by default.
                 let owner = postAs ?? store.teamOwnerIds.first ?? uid
-                let forTeam = owner != uid
-                let open = store.myListings.filter { $0.slotStatus == .open && $0.promoterId == owner }.count
-                guard forTeam || PlanRules.canPostAnother(openListings: open, hasTeam: purchases.hasTeam) else {
-                    error = "The free plan has \(PlanRules.freeLiveListings) open listing at a time. Close or fill it first, or get the Team plan."
-                    return
-                }
                 publishedId = try await store.perform { try await store.db.createListing(promoterId: owner, draft, headlinerImage: headlinerImage, artistPhoto: artistPhoto) }
             }
         } catch { self.error = (error as? AppError)?.message ?? "We couldn’t save your listing." }

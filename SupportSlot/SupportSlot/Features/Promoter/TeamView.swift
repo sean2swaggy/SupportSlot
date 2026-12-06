@@ -4,6 +4,7 @@ import SwiftUI
 struct TeamView: View {
     @Environment(AppStore.self) private var store
     @Environment(PurchaseStore.self) private var purchases
+    @Environment(\.dismiss) private var dismiss
     @State private var email = ""
     @State private var error: String?
     @State private var note: String?
@@ -45,8 +46,17 @@ struct TeamView: View {
             .padding(20)
         }
         .refreshable { await store.refresh() }
+        .scrollDismissesKeyboard(.interactively)
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            // Our own Back so there is always a way off this screen, whether it was pushed or shown as a sheet.
+            ToolbarItem(placement: .topBarLeading) {
+                Button { dismiss() } label: { Label("Back", systemImage: "chevron.left").labelStyle(.titleAndIcon) }
+            }
+        }
+        .keyboardDoneButton()
         .task { await store.refresh(); await loadCodes() }
         .sheet(isPresented: $showPaywall) { PaywallSheet(feature: .team).environment(store).environment(purchases) }
         .alert("Remove from your team?", isPresented: Binding(get: { confirmRemove != nil }, set: { if !$0 { confirmRemove = nil } })) {
@@ -160,6 +170,8 @@ struct TeamView: View {
                     TextField("ABCD-EFGH", text: $joinCode)
                         .textInputAutocapitalization(.characters).autocorrectionDisabled()
                         .font(Theme.mono(18, weight: .medium)).fieldStyle()
+                        .submitLabel(.join)
+                        .onSubmit { Task { await join() } }
                 }
                 AsyncButton { await join() } label: { Text("Join team") }
             }

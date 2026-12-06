@@ -27,8 +27,9 @@ says what to do when something is wrong and what each switch does. Migrations ar
 - Turn it on **only after** the App Store products exist and a verified purchase writes to
   `entitlements` (that step is not built yet, see below). With it on, a signed-in app user
   gets `plan_required: …` unless their account has an active entitlement:
-  free promoters: 1 open listing; Team: team, roster, availability requests, templates,
-  schedules, unlimited listings.
+  Team: building a team, roster, availability requests, templates and schedules.
+  Posting listings is free for every promoter (migration 0024 removed the old
+  one-open-listing limit).
   `update public.platform_settings set enforce_plans = true;`   (and `false` to undo)
 - Staff and the server (service role, or SQL run by hand) are never blocked by these checks.
 - `apply_entitlement(profile, product, original_transaction_id, status, expires_at)` is how

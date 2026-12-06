@@ -53,6 +53,7 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
+        .keyboardDoneButton()
         .screenBackground()
         .task(id: username) { await checkUsername() }
         .onAppear { restoreDraft() }

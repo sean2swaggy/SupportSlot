@@ -66,9 +66,7 @@ struct MainShell: View {
             NavigationStack { SlotDetailView(slotId: route.id) }.environment(store).environment(purchases).presentationBackground(Theme.ink)
         }
         .sheet(isPresented: Binding(get: { store.presentedTeam }, set: { store.presentedTeam = $0 })) {
-            NavigationStack {
-                TeamView().toolbar { ToolbarItem(placement: .topBarLeading) { Button("Close") { store.presentedTeam = false } } }
-            }
+            NavigationStack { TeamView() }
             .environment(store).environment(purchases).presentationBackground(Theme.ink)
         }
         .sheet(item: Binding(get: { store.presentedApplicationID.map(SlotRoute.init) }, set: { store.presentedApplicationID = $0?.id })) { route in

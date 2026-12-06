@@ -14,8 +14,8 @@ server of our own; `web/` is a sample-data web companion (Vite + React, see
 the promoter pays the artist directly; there is no booking fee, payout or
 payment provider between them. Support Slot sells one optional extra through
 **Apple in-app purchase** only (`Purchases/`): the promoter **Team plan**
-(£19.99/month or £49.99/year: unlimited open listings + the promoter tools; free
-promoters get 1 open listing). Artists have nothing to buy. Nothing sold
+(£19.99/month or £49.99/year: the private promoter tools and building a team).
+Posting listings is free for every promoter, and artists have nothing to buy. Nothing sold
 affects booking, ranking or visibility — artists never pay to apply or be seen.
 Entitlements are checked on the device by StoreKit and tied to the account via
 `appAccountToken`; the database can also check them (migration 0017) but that switch is

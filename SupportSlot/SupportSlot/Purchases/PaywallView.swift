@@ -19,7 +19,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 18) {
             Eyebrow("Team plan")
             DisplayTitle("Run your nights like a pro", size: 28)
-            Text("Post as many slots as you like and unlock your private promoter tools.").dimBody(14)
+            Text("Unlock your private promoter tools and build a team to help you book.").dimBody(14)
 
             Card {
                 VStack(alignment: .leading, spacing: 10) {
@@ -32,7 +32,6 @@ struct PaywallView: View {
                 }
             }
 
-            Text("Free promoters can have \(PlanRules.freeLiveListings) open listing at a time and still review applicants, message artists and send offers.").dimBody(12)
 
             if owned {
                 Banner(kind: .success, text: "Your Team plan is active.")
@@ -61,7 +60,7 @@ struct PaywallView: View {
     }
 
     private var benefits: [String] {
-        ["Unlimited open listings", "Build a team to help you book", "Artist roster with private notes and tags", "Availability requests and templates", "Show schedules with clash checks", "Bookings export (CSV)"]
+        ["Build a team to help you book", "Artist roster with private notes and tags", "Availability requests and templates", "Show schedules with clash checks", "Bookings export (CSV)"]
     }
 
     @ViewBuilder private var purchaseButtons: some View {

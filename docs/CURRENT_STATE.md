@@ -7,12 +7,17 @@
 - Supabase advisors: security shows only the app's own functions being callable by signed-in users (by design) and `submit_support_request` by visitors (by design), plus **leaked-password protection, which is off and is a dashboard setting**. Performance: migration 0016 fixed the 55 per-row policy checks and 3 unindexed foreign keys. Left on purpose: overlapping permissive policies on four tables (merging them risks changing who is allowed what) and unused-index notices (the database has no traffic yet).
 - Still open: legal text, ICO registration, the three App Store Connect purchases, real-device two-account tests, server-side purchase enforcement, an email alert for support requests.
 
+## All listings are free (6 Dec 2026)
+
+- Every promoter can post as many listings as they like; the Team plan only adds the private promoter tools (roster, availability requests, templates, schedules, bookings export) and building a team. The old "one open listing" limit was removed everywhere: the app screens and wording, the paywall, the Terms, the website, and the database check (migration 0024). The existing flood limits (10 new listings an hour, 20 a day) still apply to everyone.
+- Team screens have a Back button and a keyboard "Done" key.
+
 ## Release prep (5 Dec 2026)
 
 - **Public website** (privacy policy, terms, trust & safety, support, home) is generated from the app's own legal text by `scripts/build-site.mjs`, so the pages and the app never disagree. It refuses to publish until `site/site.config.json` has a name, postal address and support email. Publish with `bash scripts/publish-site.sh`, then turn on GitHub Pages (branch `gh-pages`). **Not published yet.**
 - The in-app Privacy Policy and Terms were brought up to date (location, reviews, teams, email provider, Apple purchases). Still **not reviewed by a lawyer**.
 - `docs/APP_STORE_LISTING.md` holds every App Store Connect field (name, subtitle, description, keywords, privacy answers, review notes, the two purchases).
-- Build number is **5** (version 1.0), including join-a-team-with-a-code. The archive and IPA are made from this tree.
+- Build number is **6** (version 1.0), including join-a-team-with-a-code. The archive and IPA are made from this tree.
 - Still needs you: the website details, GitHub Pages switch, the two App Store Connect purchases, demo account and content for App Review, ICO registration, Supabase Pro, Resend keys, screenshots.
 
 ## Server update (3 Dec 2026)
@@ -66,9 +71,9 @@ A mobile-number option (texted code) was built and then removed by the owner's d
 
 - Products: `com.supportslot.app.team.monthly` (£19.99) and `com.supportslot.app.team.yearly` (£49.99), one subscription group. A local test configuration is `SupportSlot/Config/SupportSlot.storekit`.
 - **Not live yet:** the products must be created in App Store Connect with the same ids and prices, which needs the Apple Developer account. Until then the paywall shows "Purchases aren't available right now".
-- Enforcement is **on the device** (StoreKit verifies Apple's signed transactions; each purchase is tied to the account via `appAccountToken`). The database can enforce plans too (migration 0017) but the switch is **off**, so until it is turned on the 1-open-listing limit and locked tools can still be bypassed by calling the API directly. Server-side verification (App Store Server Notifications + an edge function writing an entitlements table) is the next hardening step and needs sandbox testing with the Apple account.
+- Enforcement is **on the device** (StoreKit verifies Apple's signed transactions; each purchase is tied to the account via `appAccountToken`). The database can enforce plans too (migration 0017) but the switch is **off**, so until it is turned on the locked tools can still be bypassed by calling the API directly. Server-side verification (App Store Server Notifications + an edge function writing an entitlements table) is the next hardening step and needs sandbox testing with the Apple account.
 - The artist Gig diary (migration 0012, £5.99) was **removed** on request (migration 0022): table, purchase product, paywall and data-export section are gone. Do **not** create a Gig diary product in App Store Connect.
-- "Shared team logins" are **not built**: Team currently means unlimited listings and the promoter tools for one login.
+- "Shared team logins" are **not built**: Team currently means the private promoter tools and building a team.
 
 ## Promoter teams (migration 0014) and team codes (0023)
 

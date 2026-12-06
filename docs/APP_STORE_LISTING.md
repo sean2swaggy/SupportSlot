@@ -20,6 +20,8 @@ The public pages assume GitHub Pages is switched on for this repository (see "We
 
 ## Version information
 
+(Posting listings is free for every promoter; the Team plan only adds tools and teams.)
+
 **Promotional text (123/170)**
 
 Browse real gigs near you, apply in a few taps and get booked. Free for UK artists: no pay-to-play, and nobody takes a cut.
@@ -30,7 +32,7 @@ gigs,music,live music,bands,musician,promoter,venue,booking,open mic,gig finder,
 
 (The words in the app's name are already searched, so they are left out.)
 
-**Description (1707/4000)**
+**Description (1678/4000)**
 
 ```
 Support Slot helps independent UK artists find gigs, and helps venues and promoters find the right acts.
@@ -46,10 +48,10 @@ FOR PROMOTERS AND VENUES
 • Post a gig and see who applies
 • Shortlist applicants, send an offer with the date, times and agreed terms, and confirm when the artist accepts
 • Message artists, reschedule or cancel, and get notified of everything that matters
-• Free to start, with one open listing at a time
+• Free to use: post as many gigs as you like
 
 TEAM PLAN (optional, for promoters)
-Unlock unlimited open listings, a private artist roster, availability requests and templates, show schedules, a bookings export, and the ability to invite people to help you book.
+Unlock a private artist roster, availability requests and templates, show schedules, a bookings export, and the ability to invite people to help you book.
 • Team Monthly: £19.99 a month
 • Team Yearly: £49.99 a year
 Payment is charged to your Apple ID when you confirm the purchase. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period. Manage or cancel any time in Settings > your name > Subscriptions.
@@ -70,7 +72,7 @@ Privacy Policy: https://sean2swaggy.github.io/SupportSlot/privacy.html
 | Team Monthly | `com.supportslot.app.team.monthly` | £19.99 | Auto-renewing subscription |
 | Team Yearly | `com.supportslot.app.team.yearly` | £49.99 | Auto-renewing subscription |
 
-- Subscription group name: **Team plan**. Display name for both: "Team plan". Description: "Unlimited open listings and the private promoter tools."
+- Subscription group name: **Team plan**. Display name for both: "Team plan". Description: "Private promoter tools and building a team."
 - **Do not create a Gig diary product.** The feature was removed.
 - Each purchase needs a **review screenshot of the paywall** with the price showing. Take it from a TestFlight build once the products exist (I can prepare it).
 - The paywall already shows the renewal wording, Terms and Privacy links, and "Restore purchases", which Apple requires.

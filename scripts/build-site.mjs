@@ -132,7 +132,7 @@ const supportBody = `<article>
 <p>For a problem with one listing, message or person, use <em>Report</em> on it instead, so our team can see exactly what you mean.</p></section>
 <section id="questions"><h2>Common questions</h2>
 <h3>Is Support Slot free?</h3>
-<p>Yes. Artists never pay to apply, be booked or be seen. Promoters are free too, with one open listing at a time. An optional Team plan for promoters, bought through Apple, removes that limit and adds extra promoter tools.</p>
+<p>Yes. Artists never pay to apply, be booked or be seen. Posting gigs is free for promoters too, with no limit on listings. An optional Team plan for promoters, bought through Apple, adds private promoter tools and building a team.</p>
 <h3>I did not get my sign-up code</h3>
 <p>Check your spam folder, then go back and ask for a new code. It is an 8-digit code typed into the app.</p>
 <h3>I forgot my password</h3>

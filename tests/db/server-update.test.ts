@@ -27,25 +27,21 @@ describe("plans are off by default", () => {
 });
 
 describe("paid plans checked by the database (switch on)", () => {
-  it("a free promoter gets one open listing; the Team plan lifts it; an expired plan does not", async () => {
+  it("posting listings stays free for every promoter, even with plan checks on", async () => {
     const p = await makePromoter(db);
     await enforce(true);
-    await postListing(p, "First");
-    await expect(postListing(p, "Second")).rejects.toThrow(/plan_required: free accounts can have 1 open listing/);
-    await grant(p, "team", "t-1", "active", "2099-01-01T00:00:00Z");
-    await postListing(p, "Second");
-    await grant(p, "team", "t-1", "expired", "2020-01-01T00:00:00Z");
-    await expect(postListing(p, "Third")).rejects.toThrow(/plan_required/);
-    await grant(p, "team", "t-1", "active", "2000-01-01T00:00:00Z");   // active but past its end date
-    await expect(postListing(p, "Fourth")).rejects.toThrow(/plan_required/);
+    await postListing(p, "First"); await postListing(p, "Second"); await postListing(p, "Third");
+    expect((await db.query(`select 1 from public.slots where promoter_id = $1`, [p])).rows).toHaveLength(3);
+    const id = (await postListing(p, "Fourth")).rows[0] as { id: string };
+    await asUser(db, p, (tx) => tx.query(`select public.close_slot($1)`, [id.id]));
+    // reopening is free too (the app does a plain update of the status)
+    expect((await asUser(db, p, (tx) => tx.query(`update public.slots set status = 'open', closed_at = null, closed_reason = null where id = $1 returning id`, [id.id]))).rows).toHaveLength(1);
   });
 
-  it("closing a listing frees the slot for a free promoter", async () => {
-    const p = await makePromoter(db);
-    await enforce(true);
-    const id = (await postListing(p, "First")).rows[0] as { id: string };
-    await asUser(db, p, (tx) => tx.query(`select public.close_slot($1)`, [id.id]));
-    await postListing(p, "Second");
+  it("the old one-listing limit and its setting are gone", async () => {
+    expect((await db.query(`select 1 from pg_trigger where tgname = 'slots_plan_guard'`)).rows).toHaveLength(0);
+    expect((await db.query(`select 1 from pg_proc where proname = 'guard_listing_plan'`)).rows).toHaveLength(0);
+    expect((await db.query(`select 1 from information_schema.columns where table_name = 'platform_settings' and column_name = 'free_open_listings'`)).rows).toHaveLength(0);
   });
 
   it("the Team plan covers building a team, the roster, requests, templates and schedules", async () => {

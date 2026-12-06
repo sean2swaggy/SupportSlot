@@ -4,13 +4,6 @@ import StoreKitTest
 @testable import SupportSlot
 
 final class PlanRulesTests: XCTestCase {
-    func testFreePromoterGetsOneOpenListing() {
-        XCTAssertTrue(PlanRules.canPostAnother(openListings: 0, hasTeam: false))
-        XCTAssertFalse(PlanRules.canPostAnother(openListings: 1, hasTeam: false))
-        XCTAssertFalse(PlanRules.canPostAnother(openListings: 5, hasTeam: false))
-        XCTAssertTrue(PlanRules.canPostAnother(openListings: 50, hasTeam: true))
-    }
-
     func testPurchaseOnlyCountsForTheAccountItWasBoughtOn() {
         let a = UUID(), b = UUID()
         XCTAssertTrue(PlanRules.entitlementApplies(token: a, user: a))

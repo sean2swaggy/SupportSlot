@@ -8,15 +8,9 @@ enum ProductID {
     static let team = [teamMonthly, teamYearly]
 }
 
-/// What a free promoter can do. Artists never pay to apply, be booked or be seen.
+/// Rules about purchases. Posting listings is free for every promoter, and artists never pay to
+/// apply, be booked or be seen; the Team plan only adds the private promoter tools and teams.
 enum PlanRules {
-    /// A free promoter can have this many open listings at once.
-    static let freeLiveListings = 1
-
-    static func canPostAnother(openListings: Int, hasTeam: Bool) -> Bool {
-        hasTeam || openListings < freeLiveListings
-    }
-
     /// Whether a purchase made with `token` counts for the signed-in account `user`.
     /// Purchases are tied to the account they were bought on.
     static func entitlementApplies(token: UUID?, user: UUID?) -> Bool {

@@ -315,8 +315,6 @@ struct OfferSheet: View {
 /// the ones that make sense for the listing's current status.
 struct ListingActionsView: View {
     @Environment(AppStore.self) private var store
-    @Environment(PurchaseStore.self) private var purchases
-    @State private var showPaywall = false
     let slot: Slot
     var onChanged: () async -> Void
     @State private var sheet: Sheet?
@@ -338,7 +336,6 @@ struct ListingActionsView: View {
             }
             if let error, sheet == nil { Banner(kind: .error, text: error) }
         }
-        .sheet(isPresented: $showPaywall) { PaywallSheet(feature: .team).environment(store).environment(purchases) }
         .sheet(item: $sheet) { which in
             switch which {
             case .close:
@@ -357,10 +354,6 @@ struct ListingActionsView: View {
 
     private func reopen() async {
         error = nil
-        let forTeam = slot.promoterId != store.userId
-        if !forTeam && !PlanRules.canPostAnother(openListings: store.myListings.filter { $0.slotStatus == .open && $0.promoterId == slot.promoterId }.count, hasTeam: purchases.hasTeam) {
-            showPaywall = true; return
-        }
         do { try await store.perform { try await store.db.reopenSlot(id: slot.id) }; await onChanged() }
         catch { self.error = (error as? AppError)?.message ?? "Couldn’t reopen this listing." }
     }
