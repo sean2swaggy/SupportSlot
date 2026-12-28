@@ -22,7 +22,14 @@ struct ReviewsSummary: View {
     @State private var loaded = false
 
     var body: some View {
-        Group {
+        // The loader sits on its own always-present view: a task on an empty Group (no reviews yet) never runs.
+        ZStack(alignment: .topLeading) {
+            Color.clear.frame(width: 0, height: 0)
+                .task(id: profileId) {
+                    guard !loaded else { return }
+                    reviews = (try? await store.db.reviews(about: profileId)) ?? []
+                    loaded = true
+                }
             if let avg = ReviewMath.average(reviews) {
                 VStack(alignment: .leading, spacing: 10) {
                     MonoLabel("Reviews")
@@ -42,11 +49,6 @@ struct ReviewsSummary: View {
                     }
                 }
             }
-        }
-        .task(id: profileId) {
-            guard !loaded else { return }
-            reviews = (try? await store.db.reviews(about: profileId)) ?? []
-            loaded = true
         }
     }
 }
