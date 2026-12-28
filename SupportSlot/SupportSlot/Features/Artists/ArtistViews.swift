@@ -8,7 +8,7 @@ struct ArtistTile: View {
             RemoteImage(source: artist.imageUrl).frame(width: 150, height: 150).clipShape(Circle()).overlay(Circle().stroke(Theme.inkBorder, lineWidth: 1)).overlay {
                 if artist.imageUrl == nil || artist.imageUrl!.isEmpty { Text(String(artist.name.prefix(1))).font(Theme.display(40)).foregroundStyle(Theme.paperDim) }
             }
-            HStack(spacing: 4) { Text(artist.name).font(Theme.display(16)).foregroundStyle(Theme.paper).lineLimit(1); if artist.isVerified { Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.acid).font(.system(size: 12)) } }
+            HStack(spacing: 4) { Text(artist.name).font(Theme.display(16)).foregroundStyle(Theme.paper).lineLimit(1); if artist.isVerified { Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.acid).font(.system(size: 12)) }; if artist.isEmailVerified { EmailVerifiedTick() } }
             Text("\(artist.location) · \(artist.genres.prefix(2).joined(separator: ", "))").font(Theme.body(12)).foregroundStyle(Theme.paperDim).lineLimit(1)
         }
         .frame(width: 150, alignment: .leading)
@@ -24,7 +24,7 @@ struct ArtistRow: View {
         HStack(spacing: 14) {
             Avatar(imageUrl: artist.imageUrl, name: artist.name, size: 56)
             VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) { Text(artist.name).font(Theme.display(18)).foregroundStyle(Theme.paper).lineLimit(1); if artist.founder { FounderBadge() }; if artist.isVerified { VerifiedBadge() } }
+                HStack(spacing: 6) { Text(artist.name).font(Theme.display(18)).foregroundStyle(Theme.paper).lineLimit(1); if artist.founder { FounderBadge() }; if artist.isVerified { VerifiedBadge() }; if artist.isEmailVerified { EmailVerifiedTick() } }
                 Text("\(artist.location) · \(Catalog.artistSizeLabel(artist.artistSize))").font(Theme.body(13)).foregroundStyle(Theme.paperDim)
                 FlowLayout(spacing: 4) { ForEach(artist.genres.prefix(3), id: \.self) { Tag($0) } }
             }
@@ -86,7 +86,7 @@ struct ArtistProfileView: View {
                     Avatar(imageUrl: a.imageUrl, name: a.name, size: 84)
                     VStack(alignment: .leading, spacing: 6) {
                         DisplayTitle(a.name, size: 28)
-                        HStack(spacing: 8) { if a.founder { FounderBadge() }; if a.isVerified { VerifiedBadge() } }
+                        HStack(spacing: 8) { if a.founder { FounderBadge() }; if a.isVerified { VerifiedBadge() }; if a.isEmailVerified { EmailVerifiedTick() } }
                     }
                 }
                 .padding(.top, -60)

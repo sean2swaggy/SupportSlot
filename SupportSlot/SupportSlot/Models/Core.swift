@@ -84,6 +84,7 @@ struct Artist: Decodable, Identifiable, Equatable, Hashable {
     let travelRadiusMiles: Int
     let verification: String
     let isFounder: Bool?       // set by the platform only
+    var emailVerified: Bool? = nil   // set by the database from the email confirmation, never by the app
     let artistSize: String
     let lastMinuteAlerts: Bool
     let memberSince: Date
@@ -91,9 +92,9 @@ struct Artist: Decodable, Identifiable, Equatable, Hashable {
     let artistTracks: [Track]?
     let artistShows: [PastShow]?
 
-    static let baseColumns = "id, handle, name, image_url, banner_image_url, location, location_country, location_region, genres, spotify_url, instagram_url, tiktok_url, soundcloud_url, bandcamp_url, youtube_url, monthly_listeners, bio, availability, travel_radius_miles, verification, is_founder, artist_size, last_minute_alerts, member_since"
+    static let baseColumns = "id, handle, name, image_url, banner_image_url, location, location_country, location_region, genres, spotify_url, instagram_url, tiktok_url, soundcloud_url, bandcamp_url, youtube_url, monthly_listeners, bio, availability, travel_radius_miles, verification, is_founder, email_verified, artist_size, last_minute_alerts, member_since"
     /// For lists and cards: no banner (it can be a large data URL) and no children.
-    static let listColumns = "id, handle, name, image_url, location, location_country, location_region, genres, spotify_url, instagram_url, tiktok_url, soundcloud_url, bandcamp_url, youtube_url, monthly_listeners, bio, availability, travel_radius_miles, verification, is_founder, artist_size, last_minute_alerts, member_since"
+    static let listColumns = "id, handle, name, image_url, location, location_country, location_region, genres, spotify_url, instagram_url, tiktok_url, soundcloud_url, bandcamp_url, youtube_url, monthly_listeners, bio, availability, travel_radius_miles, verification, is_founder, email_verified, artist_size, last_minute_alerts, member_since"
     /// A list row that also carries the artist's tracks (for "featured track" lookups).
     static let listWithTracksColumns = "\(listColumns), artist_tracks(\(Track.columns))"
     /// Artist plus tracks and past shows in a single request.
@@ -103,6 +104,7 @@ struct Artist: Decodable, Identifiable, Equatable, Hashable {
     var pastShows: [PastShow] { (artistShows ?? []).filter { $0.kind == "past" }.sorted { $0.date > $1.date } }
     var upcomingShows: [PastShow] { (artistShows ?? []).filter { $0.kind == "upcoming" }.sorted { $0.date < $1.date } }
     var isVerified: Bool { verification == "verified" }
+    var isEmailVerified: Bool { emailVerified == true }
     var founder: Bool { isFounder == true }
 }
 
@@ -116,10 +118,12 @@ struct Promoter: Decodable, Identifiable, Equatable, Hashable {
     let locationCountry: String?
     let locationRegion: String?
     let verification: String
+    var emailVerified: Bool? = nil   // set by the database from the email confirmation, never by the app
     let showsPosted: Int
 
-    static let columns = "id, name, company, avatar_url, location, location_country, location_region, verification, shows_posted"
+    static let columns = "id, name, company, avatar_url, location, location_country, location_region, verification, email_verified, shows_posted"
     var isVerified: Bool { verification == "verified" }
+    var isEmailVerified: Bool { emailVerified == true }
 }
 
 // table: venues

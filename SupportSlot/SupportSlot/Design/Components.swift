@@ -30,6 +30,17 @@ struct VerifiedBadge: View {
     }
 }
 
+/// A small tick for an account that has confirmed its email address with the sign-up code.
+/// The database sets it from Supabase Auth; it is not the staff "Verified" seal above.
+struct EmailVerifiedTick: View {
+    var body: some View {
+        Image(systemName: "checkmark.circle.fill")
+            .font(.system(size: 12))
+            .foregroundStyle(Theme.paperDim)
+            .accessibilityLabel("Email verified")
+    }
+}
+
 /// A small filled mark for the person who founded Support Slot. Set by the platform only.
 struct FounderBadge: View {
     var body: some View {

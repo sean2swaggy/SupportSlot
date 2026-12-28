@@ -123,6 +123,7 @@ struct ApplicantCard: View {
                         Text(artist?.name ?? "Artist").font(Theme.display(19)).foregroundStyle(Theme.paper)
                         if artist?.founder == true { FounderBadge() }
                         if artist?.isVerified == true { VerifiedBadge() }
+                        if artist?.isEmailVerified == true { EmailVerifiedTick() }
                     }
                     if let artist { Text("\(artist.location) · \(Catalog.artistSizeLabel(artist.artistSize))").font(Theme.body(13)).foregroundStyle(Theme.paperDim) }
                     StatusPill(status: application.applicationStatus)

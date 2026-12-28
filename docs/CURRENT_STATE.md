@@ -9,6 +9,7 @@
 
 ## All listings are free (6 Dec 2026)
 
+- Artist and promoter profiles show a small grey tick once the account has confirmed its email with the sign-up code (`email_verified`, migration 0025, applied live). The database copies it from Supabase Auth and the app can't write it. It is separate from the staff-set Verified seal, which still means our team checked the account, and it never affects ranking or visibility.
 - Every promoter can post as many listings as they like; the Team plan only adds the private promoter tools (roster, availability requests, templates, schedules, bookings export) and building a team. The old "one open listing" limit was removed everywhere: the app screens and wording, the paywall, the Terms, the website, and the database check (migration 0024). The existing flood limits (10 new listings an hour, 20 a day) still apply to everyone.
 - Team screens have a Back button and a keyboard "Done" key.
 

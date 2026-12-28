@@ -61,7 +61,7 @@ docs/                        CURRENT_STATE.md and archived planning docs
 
    ```bash
    xcodebuild -project SupportSlot/SupportSlot.xcodeproj -scheme SupportSlot \
-     -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+     -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
    ```
 
    Without a project configured the app shows a "set-up required" screen

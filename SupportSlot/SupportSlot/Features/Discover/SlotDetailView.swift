@@ -119,7 +119,7 @@ struct SlotDetailView: View {
             Avatar(imageUrl: p.avatarUrl, name: p.company, size: 34)
             VStack(alignment: .leading, spacing: 2) {
                 MonoLabel("Posted by")
-                HStack(spacing: 6) { Text(p.company).font(Theme.body(14, weight: .semibold)).foregroundStyle(Theme.paper); if p.isVerified { VerifiedBadge() } }
+                HStack(spacing: 6) { Text(p.company).font(Theme.body(14, weight: .semibold)).foregroundStyle(Theme.paper); if p.isVerified { VerifiedBadge() }; if p.isEmailVerified { EmailVerifiedTick() } }
             }
         }
         .accessibilityElement(children: .combine)

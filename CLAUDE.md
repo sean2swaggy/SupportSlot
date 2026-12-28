@@ -25,7 +25,7 @@ The artist Gig diary existed briefly and was removed (migration 0022).
 ```
 npm test                                   # DB tests: real migrations in PGlite
 xcodebuild -project SupportSlot/SupportSlot.xcodeproj -scheme SupportSlot \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test   # Swift tests
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test   # Swift tests
 node scripts/make-app-config.mjs           # Secrets.xcconfig from .env.local
 ```
 
